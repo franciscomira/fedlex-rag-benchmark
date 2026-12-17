@@ -5,6 +5,8 @@
 
 *Francisco Mira. Code, benchmark, model and every number below: [github.com/franciscomira/fedlex-rag-benchmark](https://github.com/franciscomira/fedlex-rag-benchmark). The model is on [Hugging Face](https://huggingface.co/franciscomira/fedlex-e5-small).*
 
+**In short:** a small embedding model (118 million parameters), fine-tuned on a free GPU in a phase that cost 2.16 USD in API calls, finds the right article in the top ten for 0.81 of the test questions, against 0.87 for an LLM-translation pipeline, and I can't tell the two apart. For English questions it goes from 0.24 to 0.80, with no LLM call. A full pipeline built on it answers as well as the LLM pipeline as far as I can measure, 20% cheaper and 2.2 times faster. The limits are at the end: LLM-written questions, a small test set and no expert review.
+
 I wanted to answer one question with measurements instead of opinions: **can a small fine-tuned model replace an LLM call in a cross-lingual legal retrieval pipeline, at lower cost and latency?** The answer I got is "mostly yes for finding the right article, and I can't tell it apart from the LLM pipeline on answer quality", with a list of reasons not to trust that too far. This post is the argument, the numbers, and the places where I was wrong.
 
 ## The setting

@@ -2,6 +2,8 @@
 
 *Francisco Mira. Code, benchmark, model and every number below: [github.com/franciscomira/fedlex-rag-benchmark](https://github.com/franciscomira/fedlex-rag-benchmark). The model is on [Hugging Face](https://huggingface.co/franciscomira/fedlex-e5-small).*
 
+**In short:** a small embedding model ({{f model_params}} parameters), fine-tuned on a free GPU in a phase that cost {{f phase3_spend_usd}} USD in API calls, finds the right article in the top ten for {{m T1 recall@10}} of the test questions, against {{m Cp recall@10}} for an LLM-translation pipeline, and I can't tell the two apart. For English questions it goes from {{m A3 recall@10 en}} to {{m T1 recall@10 en}}, with no LLM call. A full pipeline built on it answers as well as the LLM pipeline as far as I can measure, {{pct_cheaper P2 P3}} cheaper and {{x_faster P2 P3}} faster. The limits are at the end: LLM-written questions, a small test set and no expert review.
+
 I wanted to answer one question with measurements instead of opinions: **can a small fine-tuned model replace an LLM call in a cross-lingual legal retrieval pipeline, at lower cost and latency?** The answer I got is "mostly yes for finding the right article, and I can't tell it apart from the LLM pipeline on answer quality", with a list of reasons not to trust that too far. This post is the argument, the numbers, and the places where I was wrong.
 
 ## The setting

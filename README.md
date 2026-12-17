@@ -19,8 +19,8 @@ Swiss federal law (Fedlex) is published officially in German, French and Italian
 | 1 Benchmark | done: `benchmark/v1`, 242 items (150 answerable questions + 20 traps, plus 72 translations). [Report](docs/phase1_report.md), spec [benchmark_spec.md](docs/benchmark_spec.md) |
 | 2 Baseline harness, providers, agent | done: hybrid retrieval, LLM reranker, three providers, ADK agent, evaluation harness. [Report](docs/phase2_report.md), spec [eval_spec.md](docs/eval_spec.md) |
 | 3 Fine-tuning | done: a fine-tuned multilingual-e5-small reaches test recall@10 0.81 with no LLM call; retrieval only. [Report](docs/phase3_report.md), [data](data/finetune/README.md), model: [franciscomira/fedlex-e5-small on Hugging Face](https://huggingface.co/franciscomira/fedlex-e5-small) ([model card source](docs/model_card.md)). Found and corrected an embedder bug that affected the Phase 2 retrieval numbers: see the errata in the [Phase 2 report](docs/phase2_report.md) |
-| 4 Ship | done except the write-up: the int8 model and the full pipeline were run once each on test (below); [results page](https://franciscomira.github.io/fedlex-rag-benchmark/) live; MCP server and a local retrieval-only demo in the repository; no live demo (see below). Log: [phase4_progress.md](docs/phase4_progress.md) |
-| 5 Write-up | planned. [Project plan](docs/PROJECT_PLAN.md) |
+| 4 Ship | done: the int8 model and the full pipeline were run once each on test (below); [results page](https://franciscomira.github.io/fedlex-rag-benchmark/) live; MCP server and a local retrieval-only demo in the repository; no live demo (see below). Log: [phase4_progress.md](docs/phase4_progress.md) |
+| 5 Write-up | done: [the post](https://franciscomira.github.io/fedlex-rag-benchmark/post.html) (source: [post.template.md](docs/writeup/post.template.md), every number filled from the harness output) |
 
 ### Phase 2 results in one table
 
